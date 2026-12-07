@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects & Experiences · Martin Miller</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="name" href="index.html">Martin Miller</a>
+<nav>
+<a href="index.html">About Me</a>
+<a href="skills.html">Skills</a>
+<a href="projects.html" aria-current="page">Projects &amp; Experiences</a>
+<a href="resume.html">Resume</a>
+</nav>
+</div></header>
+<main class="wrap">
+<h1>Projects &amp; Experiences</h1>
+<p class="sub">Six projects and experiences: four CS / technical, two non-CS (one from outside my major). Fridge Sort and Sit On That Thang use the SOAR format (Situation, Obstacle, Action, Result); the DLSS research is told as a failure story.</p>
+<ol class="toc"><li><a href="#entry-1">Fridge Sort: Sorting Food for Less Waste (CISC480 Capstone)</a></li><li><a href="#entry-2">Teaching an AI to Invent Frames: DLSS Frame Generation Research (Failure Story)</a></li><li><a href="#entry-3">Software Engineer City Guide (Power BI, CISC 489)</a></li><li><a href="#entry-4">Packaging Redesign: AHHH!!! Smelling Salts Box (Graphic Design, Project 6)</a></li><li><a href="#entry-5">Sit On That Thang: Building the Online Presence for a Local Furniture Resale Business</a></li><li><a href="#entry-6">Faith and Aristotle: Why New Science Deserves Caution (PHIL 303 Term Paper)</a></li></ol>
+<article class="entry" id="entry-1">
+<h2>Fridge Sort: Sorting Food for Less Waste (CISC480 Capstone)</h2>
+<p class="label">CS / technical · team project</p>
+<ul class="tags" aria-label="Keywords"><li>Python</li><li>Streamlit</li><li>PDF generation</li><li>sustainability</li><li>community partner</li><li>code review</li><li>teamwork</li></ul>
+<div class="figs figs-2"><figure><a href="assets/img/fridge-sort-mini-fridge.png"><img src="assets/img/fridge-sort-mini-fridge.png" alt="Fridge Sort after sorting 12 foods into a mini fridge with freezer."></a><figcaption>Fridge Sort after sorting 12 foods into a mini fridge with freezer.</figcaption></figure><figure><a href="assets/img/fridge-sort-guide-sorted.png"><img src="assets/img/fridge-sort-guide-sorted.png" alt="The downloadable sorting guide I built: each food, its shelf, and why."></a><figcaption>The downloadable sorting guide I built: each food, its shelf, and why.</figcaption></figure></div>
+<h4>Situation</h4>
+<p>Our capstone team (Sean Marlow, Joshua Choi and me) built Fridge Sort for a community partner, Carly Setter of the University of St. Thomas Department of Sustainability. Many students don't know which shelf keeps which food fresh longest, so food spoils early and gets thrown away. The department already had a paper sorting key. Our job was to turn it into an app where a user picks the foods they own and gets a fridge layout made for them.</p>
+<h4>Obstacle</h4>
+<p>The app is written in Python with Streamlit, a framework that redraws the page on every click. That makes it hard to hand the user something they can keep. Students also own different fridges, including mini fridges, which have no drawers or separate freezer, so one fixed layout did not fit everyone. Three people were also working in the same few files, so merges often collided.</p>
+<h4>Action</h4>
+<p>My part of the work:</p>
+<ul>
+<li>I wrote the mini-fridge backend, so foods that would normally go in a drawer or freezer still end up somewhere sensible when the user picks a mini fridge. I also replaced the old fridge images.</li>
+<li>I built <code>food_pdf.py</code>, which uses PyMuPDF to generate a printable guide for the foods the user picked, shelf by shelf, with food images and the same purple as the department's original key.</li>
+<li>I wrote the team's coding standards document, which we used during code review.</li>
+<li>When my PDF work landed on <code>main</code> while a teammate's open pull request already included it, I reverted my push so their pull request could bring it in cleanly.</li>
+</ul>
+<h4>Result</h4>
+<p>Users can now leave the app with a printable guide to put on their fridge, and mini-fridge owners get a layout that matches what they actually have. At the pre-partner sprint demo, our classmates rated us ready to present to the community partner, and we earned a 5/5 on Demo 4. Working with the department showed me how a goal like "less food waste" turns into specific design choices, such as a guide you can tape to a fridge. Splitting a small Python codebase three ways also taught me how much code review and small, clear pull requests save you.</p>
+</article>
+<article class="entry" id="entry-2">
+<h2>Teaching an AI to Invent Frames: DLSS Frame Generation Research (Failure Story)</h2>
+<p class="label">CS / technical · independent research with Prof. Tommy Marrinan (with a fellow student, Denzel Kum)</p>
+<ul class="tags" aria-label="Keywords"><li>C++</li><li>Vulkan</li><li>OpenGL</li><li>DLSS</li><li>FSR</li><li>frame generation</li><li>GPU cluster</li><li>debugging</li><li>research</li></ul>
+<div class="figs figs-3"><figure><a href="assets/img/dlss-slide-f28.png"><img src="assets/img/dlss-slide-f28.png" alt="Rendered frame 28."></a><figcaption>Rendered frame 28.</figcaption></figure><figure><a href="assets/img/dlss-slide-generated.png"><img src="assets/img/dlss-slide-generated.png" alt="The in-between frame DLSS generated."></a><figcaption>The in-between frame DLSS generated.</figcaption></figure><figure><a href="assets/img/dlss-slide-f29.png"><img src="assets/img/dlss-slide-f29.png" alt="Rendered frame 29."></a><figcaption>Rendered frame 29.</figcaption></figure></div>
+<h4>What I was trying to do</h4>
+<p>In spring 2026 I took an independent research course on AI upscaling and frame generation for distributed rendering. I started a Vulkan demo that renders a scene offscreen and upscales it 2× with AMD FSR 1.0 (two compute passes, EASU and RCAS). I then moved on to NVIDIA DLSS frame generation, where the GPU invents a new frame between two rendered ones. I ran headless C++ and OpenGL tests on an NVIDIA L40S on the University of Minnesota MSI Agate GPU cluster.</p>
+<h4>What didn't go as well as I hoped</h4>
+<p>The first test passed. DLSS produced an in-between frame that was neither a copy of either rendered frame nor a plain blend. For the next tests I made the motion bigger: a triangle turning a quarter turn, then 25 degrees in a single step. The two rendered frames looked right, but the generated frame was a soft-edged smear that no longer looked like a triangle. I assumed my motion vectors were wrong and spent a good while trying to fix the motion buffer, which turned out to be correct. I had asked the model to guess across a jump far larger than it was built for. It didn't help that each test was slow to run, since every run needed a GPU allocation on the cluster.</p>
+<h4>What I learned and what I do differently now</h4>
+<p>Mostly I learned to check my assumptions one variable at a time before changing any code. I found that the motion buffer stores the difference between the previous and current positions in pixels, and that frame generation scales it to fractions of the image width and height (super-resolution does not), so the buffer was not the mismatch. I then redesigned the tests to use small steps: a one-pixel slide and a five-degree spin per frame, comparing 4 frames of history with 30. With realistic motion, every generated frame came out as a clean triangle sitting between its neighbors. Now I write the smallest test that can answer one question, and I record each run (commit, GPU, timings, pixel counts) so results can be repeated.</p>
+</article>
+<article class="entry" id="entry-3">
+<h2>Software Engineer City Guide (Power BI, CISC 489)</h2>
+<p class="label">CS / technical · individual project</p>
+<ul class="tags" aria-label="Keywords"><li>Power BI</li><li>DAX</li><li>Power Query</li><li>Python</li><li>Azure Machine Learning</li><li>star schema</li><li>data cleaning</li></ul>
+<div class="figs figs-1"><figure><a href="assets/img/city-guide-data-model.png"><img src="assets/img/city-guide-data-model.png" alt="The Power BI data model: six source tables joined to a central city table."></a><figcaption>The Power BI data model: six source tables joined to a central city table.</figcaption></figure></div>
+<p>New graduates choosing where to start their software careers have to weigh salary, cost of living, job market and quality of life, and that data is scattered across many sources. I built a Power BI application that brings seven Kaggle datasets into one star schema. I cleaned the data in Power Query, for example by standardizing city names ("St." to "Saint", uppercase, trimming state suffixes) and turning salary ranges like "$68K – $94K" into numbers.</p>
+<p>The report has eight analyses, including a weighted City Score (salary 40%, happiness 30%, cost of living 20%, health 10%) built from normalized DAX measures, an affordability score, best and worst city cards, and the city with the most affordable housing. The built-in visuals couldn't show the long city rankings clearly, so I wrote two custom Python (matplotlib) charts for them. I also trained and deployed two models with Azure Machine Learning, one with Automated ML and one with the Designer, and called their endpoints from Power Query so the predictions show up right in the report. It was an individual project, so I did every step myself, from cleaning the data to the final visuals.</p>
+</article>
+<article class="entry" id="entry-4">
+<h2>Packaging Redesign: AHHH!!! Smelling Salts Box (Graphic Design, Project 6)</h2>
+<p class="label">Non-CS, work outside my major. Project 6 in DIMA 256 (Digital Media Arts), a graphic design course with no programming, graded on visual communication, typography and critique.</p>
+<ul class="tags" aria-label="Keywords"><li>packaging design</li><li>typography</li><li>visual communication</li><li>target audience</li><li>MAYA principle</li><li>design rationale</li></ul>
+<div class="figs figs-2"><figure><a href="assets/img/packaging-both-boxes.jpg"><img src="assets/img/packaging-both-boxes.jpg" alt="Both finished boxes, Original and Extra Strength, as a 3D mockup."></a><figcaption>Both finished boxes, Original and Extra Strength, as a 3D mockup.</figcaption></figure><figure><a href="assets/img/packaging-drug-facts-side.png"><img src="assets/img/packaging-drug-facts-side.png" alt="The flat Drug Facts side panel."></a><figcaption>The flat Drug Facts side panel.</figcaption></figure></div>
+<p>Project 6 was a packaging design challenge, and I picked the box for Jujimufu's AHHH!!! smelling salts, a niche product for weightlifters sold mostly through small strength-gear shops. Before designing anything I pinned down who buys it: people who lift in a garage or basement, watch lifting YouTube, and like gear that doesn't take itself too seriously. I went with a compact, candle-style box so it feels like a solid object that sits on the shelf next to your chalk and lifting straps.</p>
+<p>The big typography decision was blood-red, scrawled hand lettering on a plain white box, so the package looks like it's screaming at you. I justified it with the MAYA principle (Most Advanced Yet Acceptable). The white box and goofy lettering are the "advanced" part, since nobody else in the smelling salts niche goes self-deprecating. The blood red still signals intensity to lifters, and a clean, standard Drug Facts panel makes it read as a real product you can trust. Those are the "acceptable" part.</p>
+<p>I made two versions, Original and Extra Strength, and turned them in as 3D mockups with a written rationale for each choice. Writing that rationale felt a lot like writing software requirements: start from the user and make every decision trace back to them. I do the same thing now when I design user interfaces.</p>
+</article>
+<article class="entry" id="entry-5">
+<h2>Sit On That Thang: Building the Online Presence for a Local Furniture Resale Business</h2>
+<p class="label">CS / technical · real-world client project for a friend's business</p>
+<ul class="tags" aria-label="Keywords"><li>small business</li><li>e-commerce</li><li>JavaScript</li><li>Vercel</li><li>automation</li><li>marketing</li><li>sustainability</li></ul>
+<div class="figs figs-2"><figure><a href="assets/img/sott-homepage.png"><img src="assets/img/sott-homepage.png" alt="The live shop at sitonthatthang.com."></a><figcaption>The live shop at sitonthatthang.com.</figcaption></figure><figure><a href="assets/img/sott-mobile.png"><img src="assets/img/sott-mobile.png" alt="The same page on a phone."></a><figcaption>The same page on a phone.</figcaption></figure></div>
+<h4>Situation</h4>
+<p>My friend runs Sit On That Thang, a small used-furniture resale business in Saint Paul that sells mostly through Facebook Marketplace. Marketplace was the only place buyers could find the listings, and every listing was written and updated by hand.</p>
+<h4>Obstacle</h4>
+<p>The owner isn't technical and has no budget for a developer or paid tools. Inventory changes every day: pieces sell, new ones come in, prices drop. A website would only help if it stayed accurate without any extra work from the owner.</p>
+<h4>Action</h4>
+<p>Since September 2026 I've built and maintained the business's e-commerce website (HTML, CSS, JavaScript, hosted on Vercel), with about 170 commits so far. I wrote an automation job that syncs listings from Marketplace to the site twice a day, rebuilds catalog photo grids the owner can send to buyers by DM, and cleans up old deployments to stay within the free tier. For marketing, I set up the Google Business Profile, added a page for people who want to get rid of a couch, and made the delivery terms match across the site and Marketplace. I also wrote reusable prompts so new listings can be drafted quickly from photos.</p>
+<h4>Result</h4>
+<p>The shop now has a live catalog that updates itself, and people can find the business on Google as well as Marketplace. Every couch it resells is one less in a landfill. I learned to plan features around how a non-technical owner actually spends the day, and to keep the running costs at zero.</p>
+</article>
+<article class="entry" id="entry-6">
+<h2>Faith and Aristotle: Why New Science Deserves Caution (PHIL 303 Term Paper)</h2>
+<p class="label">Non-CS · philosophy (St. Thomas core curriculum)</p>
+<ul class="tags" aria-label="Keywords"><li>philosophy</li><li>Aristotle</li><li>Avicenna</li><li>Averroes</li><li>Thomas Aquinas</li><li>intellectual caution</li><li>argumentation</li></ul>
+<div class="figs figs-1"><figure><a href="assets/img/phil303-term-paper-p1.png"><img src="assets/img/phil303-term-paper-p1.png" alt="First page of my PHIL 303 term paper."></a><figcaption>First page of my PHIL 303 term paper.</figcaption></figure></div>
+<p>For my Medieval Philosophy term paper I argued that when a tradition meets an exciting new science, it should engage with it but not adopt it uncritically. In the Middle Ages that new science was Aristotle: a complete, logical system covering physics, metaphysics, ethics and biology. I traced how Avicenna and Averroes, both devoted Muslims, accepted Aristotle's argument that the world is eternal even though it conflicted with their faith, which forced them into awkward compromises. Averroes went as far as treating religion as a simplified version of the truth for ordinary people, and Siger of Brabant at the University of Paris repeated Aristotle's argument almost word for word. Later science showed that much of Aristotle's physics was wrong, and their positions fell with it.</p>
+<p>I then took on an objection: wouldn't ignoring Aristotle have been worse? I argued there was a middle path, and that Thomas Aquinas, my university's namesake, took it. He engaged Aristotle seriously, admitted what reason could and couldn't prove about the beginning of the world, and wouldn't give up his faith's position over an argument that hadn't been settled. My conclusion was that any tradition should test new ideas before building its worldview on them.</p>
+<p>I took the course with Dr. Christopher Toner in spring 2025, my fourth semester. The paper still shapes how I think about technology. AI is today's exciting new system, and I think the same advice holds: engage with it honestly, and test it before you trust it. My DLSS research taught me the same habit the hard way, and it's a theme of the reflection in my README.</p>
+</article>
+</main>
+<footer><div class="wrap">Martin Miller · Computer Science, University of St. Thomas · CISC480 e-portfolio</div></footer>
+</body>
+</html>
