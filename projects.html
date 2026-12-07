@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects/Experiences · Martin Miller</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<strong>Martin Miller</strong>
+<nav>
+<a href="index.html">About Me</a>
+<a href="skills.html">Skills</a>
+<a href="projects.html" aria-current="page">Projects/Experiences</a>
+<a href="resume.html">Resume</a>
+</nav>
+</header>
+<main>
+<h1>Projects/Experiences</h1>
+<h2>SOAR Story: Fridge Sort (CISC480 Capstone)</h2>
+<p><strong>Keywords:</strong> Python, Streamlit, PDF generation, sustainability</p>
+<p><a href="images/fridge-sort-mini-fridge.png"><img alt="Fridge Sort after sorting 12 foods into a mini fridge with freezer." src="images/fridge-sort-mini-fridge.png" /></a></p>
+<h3>Situation</h3>
+<p>My capstone team, which included Sean Marlow and Joshua Choi, was asked to create an app that would help combat food waste. Our community partner was Carly Setter of the University of St. Thomas Department of Sustainability, and the design of the app was left up to us. Because many students do not know where in the fridge each food stays fresh the longest, their food often spoils before they can eat it. We decided to build Fridge Sort, an app that lets users select the foods they have and shows them where to store each one.</p>
+<h3>Obstacle</h3>
+<p>The app only showed the layout on the screen. We wrote it in Python with Streamlit, which redraws the whole page every time the user clicks something, so it was difficult to give users anything they could keep. Once they closed the app, they had nothing to refer to while putting food away.</p>
+<h3>Action</h3>
+<p>I built a printable sorting guide that the user can download from the app. I wrote <code>food_pdf.py</code>, which handles the PDF generation with PyMuPDF. It takes the foods the user picked and lays them out shelf by shelf, with an image of each food.</p>
+<p>I also wrote the backend for mini fridges, so people with a smaller fridge get a layout that matches what they have.</p>
+<h3>Result</h3>
+<p>Users can now leave the app with a guide made for the food they own. Reducing food waste is a broad sustainability goal, and the guide turns it into something specific that users can put on their fridge.</p>
+<hr />
+<h2>SOAR Story: Sit On That Thang Website</h2>
+<p><strong>Keywords:</strong> small business, e-commerce, JavaScript, automation</p>
+<p><a href="images/sott-homepage.png"><img alt="The live shop at sitonthatthang.com." src="images/sott-homepage.png" /></a></p>
+<h3>Situation</h3>
+<p>My friend runs Sit On That Thang, a small business in Saint Paul that resells used furniture, mostly through Facebook Marketplace. Marketplace was the only place buyers could find the listings, and each one was written and updated by hand.</p>
+<h3>Obstacle</h3>
+<p>The owner is not technical and has no budget for a developer or paid tools. The inventory also changes every day as pieces sell, new ones come in, and prices drop. A website would only help if it stayed accurate without giving the owner more work.</p>
+<h3>Action</h3>
+<p>Since September 2026, I have built and maintained the shop's e-commerce website (HTML, CSS and JavaScript, hosted on Vercel), with about 170 commits so far. The automation I wrote syncs listings from Marketplace to the site twice a day, rebuilds catalog photo grids the owner can send to buyers by DM, and cleans up old deployments to stay within the free tier. For marketing, I set up the Google Business Profile, added a page for people who want to get rid of a couch, and made the delivery terms match across the site and Marketplace. I also wrote reusable prompts so new listings can be drafted quickly from photos.</p>
+<h3>Result</h3>
+<p>The shop now has a live catalog that updates itself, and people can find the business on Google as well as Marketplace. The business also supports sustainability, since every couch it resells is one less in a landfill. I learned to plan features around how the owner spends the day and to keep the running costs at zero.</p>
+<hr />
+<h2>Failure Story: DLSS Frame Generation Research</h2>
+<p><strong>Keywords:</strong> C++, OpenGL, DLSS, frame generation</p>
+<p><a href="images/dlss-slide-generated.png"><img alt="A black triangle on white, the frame DLSS generated." src="images/dlss-slide-generated.png" /></a></p>
+<p><em>A frame DLSS generated between two rendered frames.</em></p>
+<h3>What I was trying to do</h3>
+<p>In spring 2026 I took an independent research course with Prof. Thomas Marrinan, alongside a fellow student, Denzel Kum, on AI upscaling and frame generation for distributed rendering. I started with a Vulkan demo that renders a scene offscreen and upscales it 2× with AMD FSR 1.0 (two compute passes, EASU and RCAS). The next step was NVIDIA DLSS frame generation, where the GPU generates a new frame between two rendered ones. I wrote C++ and OpenGL tests for it.</p>
+<h3>What didn't go as well as I hoped</h3>
+<p>Our research came to a halt because frame generation could not run on the St. Thomas supercomputer. Without a system that supported it, we had no way to test that part of the project. Prof. Marrinan suggested using the Minnesota Supercomputing Institute (MSI) at the University of Minnesota instead. I then had to go through the lengthy process of getting set up on a new system before we could continue.</p>
+<h3>What I learned and what I do differently now</h3>
+<p>The setup took time, but it allowed the research to move forward. On an NVIDIA L40S in MSI's Agate cluster, my tests ran and DLSS generated new frames between the rendered ones. I learned that access to the right hardware is part of the project and not something to assume. Now I check what a tool needs to run, and whether I have access to it, before I plan work around it.</p>
+<hr />
+<h2>CS Project: Software Engineer City Guide (Power BI, CISC 489)</h2>
+<p><strong>Keywords:</strong> Power BI, Power Query, star schema, data cleaning</p>
+<p><a href="images/city-guide-data-model.png"><img alt="The Power BI data model: six source tables joined to a central city table." src="images/city-guide-data-model.png" /></a></p>
+<p>I built a Power BI application that helps new software engineers decide where to start their careers by comparing cities on salary, cost of living, happiness and health. It combines seven Kaggle datasets into one star schema, and I did most of the data cleaning in Power Query. The main result is a weighted City Score that ranks the cities. I also wrote two charts in Python and added predictions from two models I trained with Azure Machine Learning. This was an individual project, and I completed every step myself.</p>
+<hr />
+<h2>Non-CS Project (Outside My Major): Smelling Salts Packaging Redesign (Graphic Design, DIMA 256)</h2>
+<p><strong>Keywords:</strong> packaging design, typography, target audience, MAYA principle</p>
+<p><a href="images/packaging-both-boxes.jpg"><img alt="Both finished boxes, Original and Extra Strength, as a 3D mockup." src="images/packaging-both-boxes.jpg" /></a></p>
+<p>For a packaging design project in DIMA 256, I redesigned the box for Jujimufu's AHHH!!! smelling salts, a niche product for weightlifters. I identified the target audience first, and then justified each design choice in a written rationale. The typography is blood-red, scrawled lettering on a plain white box. I based the design on the MAYA principle (Most Advanced Yet Acceptable): the playful lettering stands out, while a clean, standard Drug Facts panel makes it look like a real product people can trust. I made two versions, Original and Extra Strength, and turned them in as 3D mockups. I count this as work outside my major because the course is about visual communication and involves no programming.</p>
+<hr />
+<h2>Non-CS Project: Faith and Aristotle (PHIL 303 Term Paper)</h2>
+<p><strong>Keywords:</strong> philosophy, Aristotle, Thomas Aquinas, intellectual caution</p>
+<p><a href="images/phil303-term-paper-p1.png"><img alt="First page of my PHIL 303 term paper." src="images/phil303-term-paper-p1.png" /></a></p>
+<p>In my Medieval Philosophy term paper, I argued that when a religious tradition meets an exciting new science, it should engage with it without adopting it uncritically. In the Middle Ages, that new science was the work of Aristotle. I compared Avicenna, Averroes and Siger of Brabant, who accepted Aristotle's argument that the world is eternal even though it conflicted with their faiths, with Thomas Aquinas, who took Aristotle seriously but did not give up his faith's position over an unsettled argument. I concluded that any tradition should use this kind of intellectual caution and test new ideas before building on them.</p>
+</main>
+</body>
+</html>
